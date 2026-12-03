@@ -60,9 +60,9 @@ def main() -> None:
         and cameras.returncode == 0
     )
     detail = (
-        f"{test_count}/{test_count} 项自动测试、G1 contract baseline/adaptive、17 cm far→near phase coverage 和三路相机渲染全部通过；真实 LGG100 调用仍为 0。"
+        f"All {test_count}/{test_count} automated tests, G1 contract baseline/adaptive runs, 17 cm far-to-near phase coverage, and three-camera rendering passed; real LGG100 inference calls remain at 0."
         if success else
-        "一个或多个动力学测试失败，请检查 JSON 证据和控制台输出。"
+        "One or more dynamics checks failed. Inspect the JSON evidence and console output."
     )
     run([sys.executable, "generate_report.py", "--record", detail])
     if not success:

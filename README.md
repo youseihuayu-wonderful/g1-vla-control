@@ -1,16 +1,16 @@
 # G1 EDU Dual-Dex1 VLA Control
 
-本仓库只服务一个目标：
+This repository has a single objective:
 
 ```text
-Unitree G1 Education + 左右 Dex1-1
-固定站立的双臂视觉语言操作
-MuJoCo 验证通过后迁移到同一台 G1 EDU
+Unitree G1 Education + left and right Dex1-1 grippers
+Stationary, dual-arm vision-language manipulation
+Transfer to the same G1 EDU after MuJoCo validation
 ```
 
-不兼容 G1 16-D contract 的机器人 action、过渡模型和 transport mock 不属于主 simulation。
+Robot actions incompatible with the G1 16-D contract, transitional models, and transport mocks are not part of the primary simulation.
 
-## 唯一 Sim-to-Real 链路
+## Single Sim-to-Real Pipeline
 
 ```text
 cam_left_high + cam_left_wrist + cam_right_wrist
@@ -28,27 +28,27 @@ G1 dual-arm IK → ordered 14-joint limits + Dex1 mapping
 MuJoCo boundary / Unitree G1 EDU hardware boundary
 ```
 
-第一版 VLA 不控制腿、行走、躯干或平衡。它们继续由 Unitree 官方控制器负责。
+The initial VLA does not control the legs, locomotion, torso, or balance. These remain under the official Unitree controller.
 
-## 安装
+## Installation
 
 ```bash
-git clone --recurse-submodules https://github.com/danielchen26/g1-vla-control.git
+git clone --recurse-submodules https://github.com/youseihuayu-wonderful/g1-vla-control.git
 cd g1-vla-control
 conda create -n mujoco python=3.12 -y
 conda activate mujoco
 python -m pip install -r requirements.txt
 ```
 
-已有 clone 补齐官方模型：
+For an existing clone, initialize the official model submodules:
 
 ```bash
 git submodule update --init --recursive
 ```
 
-## 冻结的 G1 Policy Contract
+## Frozen G1 Policy Contract
 
-单一来源：[`g1_policy_contract.yaml`](g1_policy_contract.yaml)
+Single source of truth: [`g1_policy_contract.yaml`](g1_policy_contract.yaml)
 
 ```text
 contract_id: g1_edu_dual_dex1_eef_v1
@@ -63,7 +63,7 @@ EEF: wrist_yaw_link local +X 50 mm
 Dex1: 0 rad closed / 5.5 rad open
 ```
 
-Action 顺序：
+Action ordering:
 
 ```text
 0:3    left EEF XYZ, m, pelvis
@@ -73,22 +73,22 @@ Action 顺序：
 14:16  left/right Dex1 motor, rad
 ```
 
-Policy 之后只输出双臂 14 个 absolute joint-position target，顺序也在 contract 中冻结。真机 adapter 不允许重新排列、补零、镜像或猜测 frame。
+Downstream of the policy, the pipeline outputs only 14 absolute joint-position targets for the two arms, in the order frozen in the contract. The hardware adapter must not reorder, zero-pad, mirror, or infer the coordinate frame.
 
-## 可直接迁移到 G1 的模块
+## Modules Transferable to G1 Hardware
 
-| 文件 | 职责 | 真机迁移方式 |
+| File | Responsibility | Hardware transfer |
 |---|---|---|
-| `g1_policy_contract.yaml` | 唯一 observation/action/timing 定义 | 原样复用 |
-| `g1_policy_contract.py` | schema、finite、quaternion、Dex1、metadata validator | 原样复用 |
-| `action_schema.py` | 16-D chunk、pelvis/world、xyzw/wxyz、SLERP | 原样复用 |
-| `safety_governor.py` | IK/collision preflight、EEF/Joint command filters | 用官方 limits 标定后复用 |
-| `g1_dual_arm_ik.py` | G1 双臂 14-joint IK | 用真机模型和反馈核对后复用 |
-| `dex1_gripper.py` | Dex1 0–5.5 rad 映射 | 接 Unitree Dex1 接口 |
-| `g1_mujoco_bridge.py` | MuJoCo 图像/state 和 pelvis/world 边界 | 由 G1 hardware bridge 替换 |
-| `run_simulation.py` | 完整 production-path regression | 每次真机发布前继续运行 |
+| `g1_policy_contract.yaml` | Single observation/action/timing definition | Reuse unchanged |
+| `g1_policy_contract.py` | Schema, finite-value, quaternion, Dex1, and metadata validation | Reuse unchanged |
+| `action_schema.py` | 16-D chunks, pelvis/world transforms, xyzw/wxyz conversion, SLERP | Reuse unchanged |
+| `safety_governor.py` | IK/collision preflight and EEF/joint command filters | Reuse after calibration against official limits |
+| `g1_dual_arm_ik.py` | G1 dual-arm 14-joint IK | Reuse after checking against the hardware model and feedback |
+| `dex1_gripper.py` | Dex1 0–5.5 rad mapping | Connect to the Unitree Dex1 interface |
+| `g1_mujoco_bridge.py` | MuJoCo image/state and pelvis/world boundaries | Replace with a G1 hardware bridge |
+| `run_simulation.py` | Full production-path regression | Continue running before every hardware release |
 
-## 运行 G1 Contract Simulation
+## Running the G1 Contract Simulation
 
 ```bash
 conda activate mujoco
@@ -97,7 +97,7 @@ python run_validation.py
 open validation_report.html#simulation
 ```
 
-单独运行：
+Run components separately:
 
 ```bash
 python run_simulation.py --baseline --output results/baseline.json
@@ -105,7 +105,7 @@ python run_simulation.py --output results/adaptive.json
 python render_camera_observations.py
 ```
 
-`run_simulation.py` 的输入是 deterministic **G1 contract trajectory fixture**，不是 VLA。它只验证未来 policy 下游会实际复用的链路：
+The input to `run_simulation.py` is a deterministic **G1 contract trajectory fixture**, not a VLA. It validates only the downstream pipeline intended for reuse with a future policy:
 
 ```text
 16-D pelvis action validation
@@ -118,44 +118,44 @@ python render_camera_observations.py
 → G1/Dex1 MuJoCo dynamics
 ```
 
-当前 baseline：
+Current baseline:
 
-- exact 50-step horizon 的 50/50 targets 通过 grasp-phase preflight；
-- EEF 与 joint command limits 通过；
-- endpoint error 约 1.3 mm；
-- forbidden manipulation contact rate 为 0；
-- pelvis 保持稳定。
+- 50/50 targets in the exact 50-step horizon pass grasp-phase preflight;
+- EEF and joint command limits pass;
+- endpoint error is approximately 1.3 mm;
+- forbidden manipulation contact rate is 0;
+- the pelvis remains stable.
 
-这些结果只证明接口与命令链，不证明 VLA 会叠积木，也不证明真机动力学安全。MuJoCo position actuator 的 actual jerk 仍有明显瞬态。
+These results establish only the interface and command pipeline. They do not demonstrate VLA cube stacking or safe hardware dynamics. Actual jerk under MuJoCo position actuators still exhibits substantial transients.
 
 ## Adaptive Speed
 
-Adaptive 仍是可选模块，不是默认生产路径。证据分为两层：
+Adaptive speed remains optional and is not the default production path. The evidence has two levels:
 
-- 8 cm precision fixture 没进入 16 cm far zone，scale 只有 `0.5–1.0×`，整体慢约 29.3%；它没有覆盖“该快时快”。
-- 新增 17 cm G1 lift coverage：50/50 preflight，far 区 scale 中位 `1.30×`、最大 `1.60×`，near 区 `0.50×`。它证明确定性 G1 路径局部做到了“该快时快、该慢时慢”，但整体仍比 baseline 慢约 0.422 s。
+- The 8 cm precision fixture never entered the 16 cm far zone; its scale was only `0.5–1.0×`, and overall execution was approximately 29.3% slower. It did not test acceleration where appropriate.
+- Added 17 cm G1 lift coverage: 50/50 preflight, with a median far-zone scale of `1.30×`, a maximum of `1.60×`, and a near-zone scale of `0.50×`. This demonstrates local acceleration and deceleration where appropriate on a deterministic G1 path, but overall execution remained approximately 0.422 s slower than baseline.
 
-这两项都没有使用真实 LGG100 chunk，因此 production adaptive 继续关闭。只有满足以下配对条件才可进入 G1：
+Neither test used a real LGG100 chunk, so production adaptive speed remains disabled. Deployment on G1 requires the following paired-comparison conditions:
 
-- 使用同一个 G1 neural chunk；
-- task success 不下降；
-- forbidden collision/drop 不增加；
-- actual joint dynamics 不恶化；
-- 完成时间分布真实改善；
-- G1 官方 limits、低层反馈和 watchdog 已接入。
+- use the same G1 neural chunk;
+- no reduction in task success;
+- no increase in forbidden collisions or drops;
+- no deterioration in actual joint dynamics;
+- a demonstrated improvement in the completion-time distribution;
+- integration of official G1 limits, low-level feedback, and a watchdog.
 
-## 生产 VLA：LGG100
+## Production VLA: LGG100
 
-生产模型确定为：
+The selected production model is:
 
 ```text
 repo: LGG100/stack-cube-eef-24k
 revision: cced7a7ff7b454fdcac555457a1a2a3dc262ac77
 ```
 
-不再切换到其他 VLA。下一步是在 Ubuntu NVIDIA 上严格恢复 LGG100 真实 Orbax 权重，并用 G1 三路 observation 做 output-only inference。
+No further switch to another VLA is planned. The next step is to strictly restore the actual LGG100 Orbax weights on Ubuntu with an NVIDIA GPU and perform output-only inference using the three G1 observation streams.
 
-只有 metadata 同时匹配 contract ID、version、SHA，并有受审计的训练 transform/golden sample，才允许进入 MuJoCo dynamics。LGG100 虽然发布 16-D norm stats 和真实 Orbax 权重，但没有作者 config、joint↔EEF transform 或 golden sample。因此当前严格标记：
+Entry into MuJoCo dynamics requires metadata matching the contract ID, version, and SHA, together with an audited training transform and golden sample. LGG100 provides 16-D normalization statistics and actual Orbax weights, but does not provide the author's configuration, joint↔EEF transform, or a golden sample. Its current status is therefore explicitly:
 
 ```text
 g1_contract_verified=false
@@ -163,51 +163,51 @@ g1_action_compatible=false
 g1_sim_eligible=false
 ```
 
-这不是放弃 LGG100，而是它的第一道接入 Gate：先 output-only 恢复真实权重，再验证语义，然后进入 MuJoCo。不能因为 shape 是 16-D 就直接执行。
+This does not abandon LGG100; it defines the first integration gate: restore the actual weights in output-only mode, validate their semantics, and only then enter MuJoCo. A 16-D output shape alone does not authorize execution.
 
-- GPU 安装与真实权重命令：[`LGG100_REAL_VLA.md`](LGG100_REAL_VLA.md)
-- 真正 VLA + Adaptive Module 完整 Gate：[`REAL_LGG100_ADAPTIVE_WORKFLOW.md`](REAL_LGG100_ADAPTIVE_WORKFLOW.md)
+- GPU installation and real-weight commands: [`LGG100_REAL_VLA.md`](LGG100_REAL_VLA.md)
+- Complete gates for the real VLA + Adaptive Module: [`REAL_LGG100_ADAPTIVE_WORKFLOW.md`](REAL_LGG100_ADAPTIVE_WORKFLOW.md)
 
 ## MuJoCo → G1 EDU Gates
 
-1. **D0 Contract**：冻结 YAML、validators、round-trip fixtures。
-2. **D1 Hardware parity**：确认 G1 EDU firmware/SDK/control mode、相机标定、EEF site、joint IDs、官方 limits。
-3. **D2 Dataset**：100 episodes 转换为冻结 16-D contract，episode-level split，无 frame leakage。
-4. **D3 LGG100 Restore**：Ubuntu NVIDIA strict Orbax restore，固定 HF/OpenPI revision，恢复并验证 config/transform/golden sample。
-5. **D4 Offline**：真实 LGG100 chunk 只保存，不执行；schema/timing/IK/collision 全部通过。
-6. **D5 MuJoCo closed loop**：multi-chunk、任务成功率、随机化、网络 jitter、stale/断线。
-7. **D6 Shadow/HIL**：真机 observation 输入 policy，机器人保持 hold，只记录建议 action。
-8. **D7 Staged hardware**：E-stop 和支撑下逐步执行单臂、双臂、桌面、轻物体、已训练任务。
+1. **D0 Contract**: Freeze the YAML, validators, and round-trip fixtures.
+2. **D1 Hardware parity**: Confirm G1 EDU firmware/SDK/control mode, camera calibration, EEF sites, joint IDs, and official limits.
+3. **D2 Dataset**: Convert 100 episodes to the frozen 16-D contract, with episode-level splits and no frame leakage.
+4. **D3 LGG100 Restore**: Perform strict Orbax restoration on Ubuntu NVIDIA, pin HF/OpenPI revisions, and recover and validate the configuration/transform/golden sample.
+5. **D4 Offline**: Save real LGG100 chunks without executing them; pass all schema/timing/IK/collision checks.
+6. **D5 MuJoCo closed loop**: Evaluate multi-chunk execution, task success rate, randomization, network jitter, stale data, and disconnection.
+7. **D6 Shadow/HIL**: Feed hardware observations to the policy while the robot holds position; log proposed actions only.
+8. **D7 Staged hardware**: With an E-stop and physical support, progressively execute single-arm, dual-arm, tabletop, lightweight-object, and trained-task trials.
 
-上一 Gate 不通过，下一 Gate 不得获得 action 权限。
+If a gate fails, the next gate must not receive action-execution permission.
 
-## 当前真机阻塞项
+## Current Hardware Blockers
 
-- G1 EDU 准确 firmware、Unitree SDK 与 control mode；
-- 三相机型号、安装位姿、内外参和硬件时间同步；
-- 真机 pelvis 与左右 50 mm EEF site 标定；
-- 官方逐关节 position/velocity/torque/current limits；
-- 低层反馈、watchdog、hold、通信中断和 E-stop；
-- G1 hardware adapter 与 Shadow/HIL logs；
-- 通过冻结 contract 训练并验证的真实 neural policy。
+- Exact G1 EDU firmware, Unitree SDK, and control mode;
+- three-camera models, mounting poses, intrinsics/extrinsics, and hardware time synchronization;
+- calibration of the physical pelvis and left/right 50 mm EEF sites;
+- official per-joint position/velocity/torque/current limits;
+- low-level feedback, watchdog, hold, communication-loss handling, and E-stop;
+- G1 hardware adapter and Shadow/HIL logs;
+- an actual neural policy trained and validated against the frozen contract.
 
-在这些项目完成前：
+Until these items are complete:
 
 ```text
 g1_hardware_execution_enabled=false
 ```
 
-## 深度验证
+## Deep Validation
 
 ```bash
 python run_deep_validation.py
 ```
 
-现有证据包括：100 episodes / 95,966 帧数据审计、episode-0 回放、250/250 数据内 IK、1000 OOD workspace、Dex1 抓持边界、30 秒稳定性、20 组随机化、扰动和视觉域差异。它们继续用于 G1 场景与安全链验证，但不会被描述成 neural VLA 或真机成功。
+Existing evidence includes a data audit of 100 episodes / 95,966 frames, episode-0 replay, 250/250 in-distribution IK cases, 1000 OOD workspace cases, Dex1 grasping boundaries, 30-second stability, 20 randomization sets, disturbances, and visual domain differences. These remain useful for validating the G1 environment and safety pipeline, but are not presented as neural VLA or hardware success.
 
-## 第三方资源
+## Third-Party Resources
 
-- `third_party/mujoco_menagerie/`：Google DeepMind MuJoCo Menagerie
-- `third_party/dex1_1_service/`：Unitree Dex1-1 URDF/STL，BSD-3-Clause
+- `third_party/mujoco_menagerie/`: Google DeepMind MuJoCo Menagerie
+- `third_party/dex1_1_service/`: Unitree Dex1-1 URDF/STL, BSD-3-Clause
 
-仓库不包含 VLA checkpoint。第三方资源继续适用其上游许可证。
+This repository does not include a VLA checkpoint. Third-party resources remain subject to their upstream licenses.

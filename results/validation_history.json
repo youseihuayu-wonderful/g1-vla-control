@@ -27,141 +27,141 @@
   {
     "time": "2026-08-10 17:28 EDT",
     "title": "Validation run",
-    "detail": "已使用 Unitree 官方 Dex1-1 URDF/STL 替换原手模型，完成左右夹爪映射、三路相机重挂载、9/9 测试及 HTML Workflow/代码状态更新。"
+    "detail": "Replaced the previous hand model with Unitree's official Dex1-1 URDF/STL assets; completed left/right gripper mapping, remounted all three cameras, passed 9/9 tests, and updated the HTML workflow and code status."
   },
   {
     "time": "2026-08-10 17:35 EDT",
     "title": "Validation run",
-    "detail": "已核对 Hugging Face checkpoint 文件树：权重和 16-D state/action norm_stats 均已发布；当前最小阻塞项收敛为 OpenPI commit、TrainConfig/DataConfig、自定义 joint↔EEF transform 与推理字段映射。"
+    "detail": "Checked the Hugging Face checkpoint file tree: weights and 16-D state/action norm_stats are published. The remaining minimum requirements are the OpenPI commit, TrainConfig/DataConfig, custom joint-to-EEF transform, and inference field mapping."
   },
   {
     "time": "2026-08-10 17:39 EDT",
     "title": "Validation run",
-    "detail": "已将真实 VLA 所需外部信息整理为逐项清单：OpenPI commit/依赖、完整 Config、数据 transform、推理字段契约、golden sample 与精确仿真标定。"
+    "detail": "Organized the external information required for real VLA inference into a checklist: OpenPI commit/dependencies, complete configuration, data transforms, inference field contract, golden sample, and precise simulation calibration."
   },
   {
     "time": "2026-08-10 17:43 EDT",
     "title": "Validation run",
-    "detail": "HTML App 已升级为四个独立 Tab；新增“VLA 接入需求”专页，集中展示九类详细资料要求和外部信息状态。"
+    "detail": "Upgraded the HTML app to four separate tabs and added a dedicated VLA Integration Requirements page covering nine categories of required information and the status of external dependencies."
   },
   {
     "time": "2026-08-10 17:55 EDT",
     "title": "Validation run",
-    "detail": "9/9 项自动测试、baseline/adaptive 动力学和三路相机渲染全部通过。"
+    "detail": "All 9/9 automated tests, baseline/adaptive dynamics runs, and three-camera rendering passed."
   },
   {
     "time": "2026-08-10 17:55 EDT",
     "title": "Validation run",
-    "detail": "项目已发布到 GitHub Public Repository：danielchen26/g1-vla-control；源码、测试、验证证据、HTML App 与两个官方模型 submodule 均已推送。"
+    "detail": "Published the project to the public GitHub repository danielchen26/g1-vla-control; pushed the source code, tests, validation evidence, HTML app, and both official model submodules."
   },
   {
     "time": "2026-08-10 17:57 EDT",
     "title": "Validation run",
-    "detail": "已从公开 GitHub URL 使用 --recurse-submodules 全新 clone，并在干净副本中验证 9/9 自动测试通过；两个官方 submodule revision 均可复现。"
+    "detail": "Created a fresh clone from the public GitHub URL with --recurse-submodules and verified that 9/9 automated tests passed in the clean checkout; both official submodule revisions are reproducible."
   },
   {
     "time": "2026-08-10 22:13 EDT",
     "title": "Validation run",
-    "detail": "11/11 项自动测试、baseline/adaptive 动力学和三路相机渲染全部通过。"
+    "detail": "All 11/11 automated tests, baseline/adaptive dynamics runs, and three-camera rendering passed."
   },
   {
     "time": "2026-08-10 22:14 EDT",
     "title": "Validation run",
-    "detail": "完成 comprehensive deep validation：100 episodes/95,966 帧数据审计、250 个真实数据 IK 目标、Dex1 指尖/抓持、30 秒动力学、20 组随机化、5 档外部扰动、三路视觉域对照及 Orbax metadata 审计。"
+    "detail": "Completed comprehensive deep validation: a dataset audit of 100 episodes/95,966 frames, 250 IK targets from recorded data, Dex1 fingertip/grasp checks, 30-second dynamics runs, 20 randomized trials, five external-disturbance levels, three-camera visual-domain comparisons, and an Orbax metadata audit."
   },
   {
     "time": "2026-08-10 22:26 EDT",
     "title": "Validation run",
-    "detail": "完成 comprehensive deep validation：100 episodes/95,966 帧数据审计、episode-0 全轨迹回放、250 个真实数据 IK 目标、1000 组宽域工作空间压力测试、Dex1 指尖/抓持、30 秒动力学、20 组随机化、5 档外部扰动、三路视觉域对照及 Orbax metadata 审计。"
+    "detail": "Completed comprehensive deep validation: a dataset audit of 100 episodes/95,966 frames, full episode-0 trajectory replay, 250 IK targets from recorded data, 1,000 broad-workspace stress tests, Dex1 fingertip/grasp checks, 30-second dynamics runs, 20 randomized trials, five external-disturbance levels, three-camera visual-domain comparisons, and an Orbax metadata audit."
   },
   {
     "time": "2026-08-10 22:27 EDT",
     "title": "Validation run",
-    "detail": "13/13 项自动测试、baseline/adaptive 动力学和三路相机渲染全部通过。"
+    "detail": "All 13/13 automated tests, baseline/adaptive dynamics runs, and three-camera rendering passed."
   },
   {
     "time": "2026-08-10 22:27 EDT",
     "title": "Validation run",
-    "detail": "深度验证补充：1000 组宽域 OOD 双手目标仅 1.4% 同时成功，35.8% 关节饱和、83.0% 出现禁区接触；关节范围始终合规，但明确证明接入真实 VLA 前必须增加可达性/碰撞拒绝器。"
+    "detail": "Additional deep-validation evidence: only 1.4% of 1,000 broad-workspace OOD dual-hand targets succeeded for both hands; 35.8% showed joint saturation and 83.0% produced forbidden contacts. Joint ranges remained compliant, but these results clearly establish the need for reachability/collision rejection before integrating a real VLA."
   },
   {
     "time": "2026-08-10 22:30 EDT",
     "title": "Validation run",
-    "detail": "GitHub Actions Ubuntu 22.04 headless-smoke 已通过：13 项测试、baseline/adaptive 动力学、三路 OSMesa 渲染、HTML 完整性检查和证据 artifact 全部成功。"
+    "detail": "The GitHub Actions Ubuntu 22.04 headless-smoke run passed: all 13 tests, baseline/adaptive dynamics, three-camera OSMesa rendering, HTML integrity checks, and evidence artifact upload succeeded."
   },
   {
     "time": "2026-08-10 22:35 EDT",
     "title": "Validation run",
-    "detail": "已在“深度验证”Tab 增加两个 GitHub Actions Run 的独立卡片与直达链接：31452479374 和 31452596513，二者均为 SUCCESS。"
+    "detail": "Added separate cards and direct links for GitHub Actions runs 31452479374 and 31452596513 to the Deep Validation tab; both runs have SUCCESS status."
   },
   {
     "time": "2026-08-11 00:44 EDT",
     "title": "Validation run",
-    "detail": "新增独立“调速所需信息”Tab：区分已确认的 30 Hz/100 ms/训练运动包络、当前人为默认参数，以及进入真实 VLA/真机调速前必须取得的 P0/P1 信息与最小资料包。"
+    "detail": "Added a separate Retiming Information Requirements tab distinguishing the confirmed 30 Hz/100 ms/training motion envelope from manually chosen defaults, and listing the P0/P1 information and minimum documentation required before retiming a real VLA or physical robot."
   },
   {
     "time": "2026-08-11 10:01 EDT",
     "title": "Validation run",
-    "detail": "完成 comprehensive deep validation：100 episodes/95,966 帧数据审计、episode-0 全轨迹回放、250 个真实数据 IK 目标、1000 组宽域工作空间压力测试、Dex1 指尖/抓持、5 档 Gate-A 安全调速、168 个 target preflight、30 秒动力学、20 组随机化、5 档外部扰动、三路视觉域对照及 Orbax metadata 审计。"
+    "detail": "Completed comprehensive deep validation: a dataset audit of 100 episodes/95,966 frames, full episode-0 trajectory replay, 250 IK targets from recorded data, 1,000 broad-workspace stress tests, Dex1 fingertip/grasp checks, five Gate-A safety-retiming settings, preflight for 168 targets, 30-second dynamics runs, 20 randomized trials, five external-disturbance levels, three-camera visual-domain comparisons, and an Orbax metadata audit."
   },
   {
     "time": "2026-08-11 10:01 EDT",
     "title": "Validation run",
-    "detail": "15/15 项自动测试、baseline/adaptive 动力学和三路相机渲染全部通过。"
+    "detail": "All 15/15 automated tests, baseline/adaptive dynamics runs, and three-camera rendering passed."
   },
   {
     "time": "2026-08-11 10:04 EDT",
     "title": "Validation run",
-    "detail": "Gate-A 提交的 GitHub Actions Run 31499342006 已通过：Ubuntu headless 15/15 测试、动力学、三路渲染、HTML 检查与 artifact 全部成功。"
+    "detail": "GitHub Actions run 31499342006 for the Gate-A commit passed: Ubuntu headless execution of 15/15 tests, dynamics, three-camera rendering, HTML checks, and artifact upload all succeeded."
   },
   {
     "time": "2026-08-11 12:28 EDT",
     "title": "Validation run",
-    "detail": "完成 comprehensive deep validation：100 episodes/95,966 帧数据审计、episode-0 全轨迹回放、250 个真实数据 IK 目标、1000 组宽域工作空间压力测试、Dex1 指尖/抓持、5 档 Gate-A.2 EEF/Joint 安全调速、168 个唯一 target 的 phase-aware preflight、30 秒动力学、20 组随机化、5 档外部扰动、三路视觉域对照及 Orbax metadata 审计。"
+    "detail": "Completed comprehensive deep validation: a dataset audit of 100 episodes/95,966 frames, full episode-0 trajectory replay, 250 IK targets from recorded data, 1,000 broad-workspace stress tests, Dex1 fingertip/grasp checks, five Gate-A.2 EEF/joint safety-retiming settings, phase-aware preflight for 168 unique targets, 30-second dynamics runs, 20 randomized trials, five external-disturbance levels, three-camera visual-domain comparisons, and an Orbax metadata audit."
   },
   {
     "time": "2026-08-11 12:28 EDT",
     "title": "Validation run",
-    "detail": "17/17 项自动测试、baseline/adaptive 动力学和三路相机渲染全部通过。"
+    "detail": "All 17/17 automated tests, baseline/adaptive dynamics runs, and three-camera rendering passed."
   },
   {
     "time": "2026-08-11 12:30 EDT",
     "title": "Validation run",
-    "detail": "完成 Gate-A.2 recorded-policy proxy 验证：14-D 逐关节 P99 command filter 五档通过，phase-aware preflight free-space 44/68、grasp-policy 59/68，OOD 100% 拒绝；actual joint jerk 仍在 1.25× 出现 100k rad/s³ 尖峰，未宣称真实 VLA 或真机安全。"
+    "detail": "Completed Gate-A.2 recorded-policy proxy validation: the 14-D per-joint P99 command filter passed at all five settings; phase-aware preflight accepted 44/68 free-space targets and 59/68 grasp-policy targets and rejected 100% of OOD targets. Actual joint jerk still reached spikes of 100k rad/s³ at 1.25×; no claim of real VLA performance or hardware safety was made."
   },
   {
     "time": "2026-08-11 12:32 EDT",
     "title": "Validation run",
-    "detail": "Gate-A.2 提交的 GitHub Actions Run 31512781222 已通过：Ubuntu headless 17/17 测试、动力学、三路渲染、HTML 检查与 artifact 全部成功。"
+    "detail": "GitHub Actions run 31512781222 for the Gate-A.2 commit passed: Ubuntu headless execution of 17/17 tests, dynamics, three-camera rendering, HTML checks, and artifact upload all succeeded."
   },
   {
     "time": "2026-08-12 13:02 EDT",
     "title": "G1 EDU validation run",
-    "detail": "24/24 项自动测试、G1 EDU contract baseline/adaptive 全链路和三路相机渲染全部通过。"
+    "detail": "All 24/24 automated tests, the complete G1 EDU contract baseline/adaptive pipeline, and three-camera rendering passed."
   },
   {
     "time": "2026-08-12 13:06 EDT",
     "title": "G1 EDU validation run",
-    "detail": "G1 EDU-only sim-to-real GitHub Actions Run 31620798982 已通过：Ubuntu headless 24/24、exact 50-step contract dynamics、三路 OSMesa、contract ID/SHA 与 artifact 全部成功。"
+    "detail": "GitHub Actions run 31620798982 for the G1 EDU-only sim-to-real pipeline passed: Ubuntu headless execution of 24/24 tests, exact 50-step contract dynamics, three-camera OSMesa rendering, contract ID/SHA checks, and artifact upload all succeeded."
   },
   {
     "time": "2026-08-12 13:15 EDT",
     "title": "G1 EDU validation run",
-    "detail": "24/24 项自动测试、G1 contract baseline/adaptive、17 cm far→near phase coverage 和三路相机渲染全部通过；真实 LGG100 调用仍为 0。"
+    "detail": "All 24/24 automated tests, G1 contract baseline/adaptive runs, 17 cm far-to-near phase coverage, and three-camera rendering passed; real LGG100 inference calls remain at 0."
   },
   {
     "time": "2026-08-12 13:18 EDT",
     "title": "G1 EDU validation run",
-    "detail": "LGG100 选型与 G1 adaptive phase coverage 的 GitHub Actions Run 31621781332 已通过：Ubuntu headless 24/24、50-step dynamics、17 cm far→near、三路相机、contract SHA 与 artifacts 全部成功；真实 LGG100 调用仍为 0。"
+    "detail": "GitHub Actions run 31621781332 for LGG100 selection and G1 adaptive phase coverage passed: Ubuntu headless execution of 24/24 tests, 50-step dynamics, 17 cm far-to-near coverage, three-camera rendering, contract SHA checks, and artifact uploads all succeeded; real LGG100 inference calls remain at 0."
   },
   {
     "time": "2026-08-12 16:26 EDT",
     "title": "G1 EDU validation run",
-    "detail": "新增真正 LGG100 + Adaptive Module 的 R0–R12 执行计划：GPU/strict restore/output-only、语义 attestation、phase/clearance context、真实 chunk preflight/same-chunk A-B、Baseline 闭环、30/100 配对任务、故障注入与发布阈值。"
+    "detail": "Added the R0–R12 execution plan for real LGG100 inference with the Adaptive Module: GPU/strict restore/output-only inference, semantic attestation, phase/clearance context, real-chunk preflight and same-chunk A/B comparisons, baseline closed-loop control, 30/100 paired task trials, fault injection, and release thresholds."
   },
   {
     "time": "2026-08-12 16:29 EDT",
     "title": "G1 EDU validation run",
-    "detail": "真正 LGG100 + Adaptive Module R0–R12 执行计划的 GitHub Actions Run 31637736729 已通过：Ubuntu headless 24/24、G1 dynamics、far/near coverage、三路相机、HTML 和 artifacts 全部成功。"
+    "detail": "GitHub Actions run 31637736729 for the real LGG100 + Adaptive Module R0–R12 execution plan passed: Ubuntu headless execution of 24/24 tests, G1 dynamics, far/near coverage, three-camera rendering, HTML checks, and artifact upload all succeeded."
   }
 ]
